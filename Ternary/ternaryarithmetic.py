@@ -1,5 +1,8 @@
 MAXLEN = 50
-
+def validate_input(a):
+    if not isinstance(a, list) or not all(isinstance(x, int) and x in (-1, 0, 1) for x in a):
+        raise ValueError("Input must be a list of integers with values -1, 0, or 1.")
+        
 def zero():
     return [0] * MAXLEN, 0
 
