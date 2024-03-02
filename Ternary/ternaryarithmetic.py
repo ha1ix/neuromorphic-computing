@@ -89,6 +89,9 @@ def div(a_in, b_in):
     pos = 0
     digit = -1
 
+    # Define plus_one for the adjustment
+    plus_one = [1] + [0] * (MAXLEN - 1)  # Adjusted to fit the MAXLEN
+
     # Align b appropriately
     while len(b) < len(a) + 1:
         b = [0] + b
@@ -110,7 +113,7 @@ def div(a_in, b_in):
 
         # temp = a + b
         temp, _ = add(a, b)
-        if compare(a, temp) == 1:
+        if compare(a, temp) >= 0:  # Use compare function to decide if we should accept the digit
             # Accept digit
             a = temp[:]
             c[pos] = digit
