@@ -1,0 +1,73 @@
+ Introduction
+
+Most of us are familiar with arithmetic in our everyday base 10 number system. Many of us, particularly with a background in mathematics or computer science, will also be familiar with the binary system and know that these systems generalize in base b to digits , with digit d in the position from the right representing . e.g. in base 6, 524 represents .
+
+Balanced ternary [1] is an elegant system that deserves to be more widely known. Like ordinary ternary, it is a base 3 system with digits having a value according to their position. However, instead of the digits being 0, 1 and 2, they are -1, 0 and 1 (from here on we shall use to denote -1). As with other systems, every positive integer has a unique representation as a finite sequence of digits. Balanced ternary has the advantage of being able to represent every negative integer as well, without having to use a unary minus sign. Counting from -5 to +5 in balanced ternary we get :
+
+There is a simple rule for negating a number; simply replace every 1 with a and every with a 1. From this, we can see that provided we can perform addition there is a simple way to perform subtraction --- simply negate the second number and add.
+
+##arithmetic
+ Addition
+
+It is perhaps worth looking at how addition works as it may seem counterintuitive at first. Carry may occur in either the positive or negative direction; i.e. the value in one column may either become too positive (generating a carry of 1) or too negative (generating a carry of ) to fit in the range -1 to +1. Note that adding 1 and 1 gives and not 10. Here are a couple more examples of addition, showing the carry digits :
+
+
+ Multiplication
+
+Having mastered addition, multiplication () is easily understood by analogy with long multiplication. We repeatedly multiply a by the appropriate digit of b ( or 1), add it to the running total then shift a to multiply it by 3.
+
+e.g. multiplication by (2)
+
+ Division
+
+Division is possible using a technique similar to long division. Consider division of in the binary system. We repeatedly subtract , choosing the largest n for which . In balanced ternary, because future digits may be positive or negative, we may subtract from a a value greater than a. In fact we repeatedly subtract from a a value such that . Thus may be as large as 2|a| - 1. This means that the trial subtraction may be of a number longer than a. From the above example, we see that if then (subtracting 1 from the above result). Since a sequence of n 1's represents the largest number representable by n digits, we see that 2a -1 can be no more than 1 digit longer than a, so in the division routine, we needn't try subtracting numbers more than 1 digit longer than a.
+
+After repeatedly subtracting multiples of b from a, we are left with a remainder, a number that is less than or equal to . This may be positive or negative, which causes a problem since conventional division routines will leave a remainder in the range . A final correcting step is needed. This adds or subtracts b from the remainder in order to make the remainder's sign the same as that of the original a and hence give a result that agrees with conventional division.
+
+To give an idea of how division works, here is an example division.
+
+(992) divided by (6) = (165) remainder (2). Here the remainder is of the appropriate sign, so no correction step is needed. 
+
+ Scales : A Practical Application of Balanced Ternary
+
+One simple application of the balanced ternary system is a set of scales. All that is needed to be able to weigh anything from 1 to 40 units is a set of weights of 1, 3, 9 and 27 units and a set of scales of a design similar to that shown in figure 3. A similar design is discussed briefly in [2].
+
+  
+Figure 1: A set of scales
+
+How do you use these scales? Here is a simple procedure to arrive at the correct distribution of weights. To start with, we need to hang all the weights in a chain in order of weight, heaviest at the top and lightest at the bottom. Let us call the heaviest weight (initially 27 units), the ``top'' weight.
+
+      Hang the top weight and the chain of weights below it on the uppermost side of the scales (let us call this side A). This will initially be the side labelled "+" and this step will cause side A to drop unless we have chosen an object heavier than 40 units to weigh.
+    Remove the chain of weights below the top weight and hang it on the opposite side (call it side B). If this causes side B to drop, then leave the top weight where it is. Otherwise remove the top weight and hang it from the hook on the centre of the the scales.
+    Remove the chain of weights that you placed on side B in the previous step. If this is in fact a null chain, containing no weights at all, then the procedure is finished. Otherwise the heaviest weight in the chain becomes the new top weight and you go to step 1.
+    Read off the weight as the sum of weights on the ``+'' side minus the sum of weights on the ``-'' side. 
+
+ A Currency System based on Balanced Ternary
+
+All currency systems use a set of tokens, usually called coins and notes. Suppose we choose the value of the tokens (let us call them coins), to be multiples of 3 : 1, 3, 9, 27, 81 and so on. Further suppose that we want to pay the sum of x units. Representing x in ordinary ternary with digits 0, 1 and 2 gives a means of representing and hence of paying x units using no more than 2 coins of each denomination. However, if we express x in balanced ternary with digits , 0 and 1, this represents a transaction where the customer pays x units by exchanging coins with the shopkeeper. Every 1 represents a coin that the customer gives the shopkeeper and every represents a coin that the shopkeeper gives the customer. Each need have only one coin of each denomination in order to make any transaction possible.
+
+ 
+Figure 2: Payment of 100 units. 100 = in balanced ternary.
+
+This system has a pleasing symmetry to it. Since and 1 digits are equally likely, the exchanges will tend to balance out so that no particular denomination tends to run out or build up (assuming a uniform distribution of prices). Thus the customer will keep a supply of each denomination, having to withdraw high denomination tokens periodically and only rarely having to either split a coin into 3 of the next denomination down or exchange 3 of one denomination for one of the next denomination up. This should mean shopkeepers have to bank small change less often. It should also mean that vending machines have to be emptied less often. Take the example of a phonebox. By supplying one coin of each denomination (up to some limit), the phonebox will always be able to charge the exact cost of the call (assuming it also has one coin of each denomination). It simply returns the unused coins together with your change. 
+
+ Other Applications
+
+Other applications of the balanced ternary system are imaginable. Suppose an engineer carries around a set of batteries with potentials 1V, 3V, 9V and 27V. By putting these together in various combinations, they can be used to create all integer potentials between -40V and +40V.
+
+The balanced ternary system has been suggested as the basis for computer arithmetic. The design of an electronics adder was published in 1950 [3] and the SETUN computer with add and multiply instructions was built at Moscow State University in the 1950's [4]. 
+
+References
+
+1
+    D. E. Knuth, The Art of Computer Programming - Volume 2 : Seminumerical Algorithms, pp. 190--192. Addison-Wesley, 2nd ed., 1980. ISBN 0-201-03822-6.
+
+2
+    D. Pedoe, The Gentle Art of Mathematics, pp. 30--35. Penguin Books, 1958.
+
+3
+    Engineering Research Associates, High-speed Computing Devices, pp. 287--289. McGraw-Hill, 1950.
+
+4
+    W. H. Ware, S. N. Alexander, N. M. Astrahan, H. H. Goode, M. Rubinoff, P. Armer, L. Bers, H. D. Huskey, and W. H. Ware, ``Soviet computer technology - 1959,'' Communications of the ACM, pp. 149--150, 1960. 
+
