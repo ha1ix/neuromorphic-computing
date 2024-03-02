@@ -76,3 +76,75 @@ a, lena = decimaltoBT(4)
 b, lenb = decimaltoBT(5)
 c, lenc = add(a, b)
 printnum(c)  # Expected output: (1)(-1)(1)
+
+def div(a_in, b_in):
+    if len(b_in) == 0:
+        raise ZeroDivisionError("Division by zero error!")
+    if len(a_in) == 0:
+        return [], 0, []
+
+    a = a_in[:]
+    b = b_in[:]
+    c = [0] * MAXLEN
+    pos = 0
+    digit = -1
+
+    # Align b appropriately
+    while len(b) < len(a) + 1:
+        b = [0] + b
+        pos += 1
+    while len(b) > len(a) + 1:
+        b = b[1:]
+        pos -= 1
+
+    if pos >= 0:
+        lenc = pos + 1  # Initial guess at length of result
+    else:
+        lenc = 0
+
+    while len(a) > 0 and pos >= 0:
+        # Decide whether to try +b or -b
+        if a[-1] == b[-1]:
+            digit = -digit
+            b = [-x for x in b]  # b = -b
+
+        # temp = a + b
+        temp, _ = add(a, b)
+        if compare(a, temp) == 1:
+            # Accept digit
+            a = temp[:]
+            c[pos] = digit
+        else:
+            # Don't accept digit
+            c[pos] = 0
+        pos -= 1
+        b = b[1:]  # dshift
+
+    # Correct the length of the result
+    while lenc > 0 and c[lenc-1] == 0:
+        lenc -= 1
+
+    # Ensure that the remainder is the same sign as a_in
+    if len(a) > 0:
+        if a_in[-1] != a[-1]:
+            if a_in[-1] == b_in[-1]:
+                a, _ = add(a, b_in)
+                c, _ = sub(c, plus_one)
+            else:
+                a, _ = sub(a, b_in)
+                c, _ = add(c, plus_one)
+
+    return c[:lenc], lenc, a
+
+def compare(a, b):
+    if len(a) > len(b):
+        return 1
+    if len(a) < len(b):
+        return -1
+    # Compare from most significant digit
+    for i in range(len(a)-1, -1, -1):
+        if a[i] > b[i]:
+            return 1
+        elif a[i] < b[i]:
+            return -1
+    return 0
